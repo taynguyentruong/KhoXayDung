@@ -1,0 +1,38 @@
+﻿@model KhoXayDung.Models.DanhMucVatTu
+
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="container mt-4">
+    <h2 class="text-danger mb-3">@ViewData["Title"]</h2>
+
+    <div class="alert alert-warning">
+        <h5><i class="bi bi-exclamation-triangle-fill"></i> Bạn có chắc chắn muốn xóa danh mục sau không?</h5>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-bold">
+                    @Html.DisplayNameFor(model => model.TenDanhMuc)
+                </dt>
+                <dd class="col-sm-9">
+                    @Html.DisplayFor(model => model.TenDanhMuc)
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Xóa
+            </button>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left-circle"></i> Quay lại danh sách
+            </a>
+        </div>
+    </form>
+</div>

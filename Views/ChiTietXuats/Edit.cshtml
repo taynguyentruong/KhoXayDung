@@ -1,0 +1,95 @@
+﻿@model KhoXayDung.Models.ChiTietXuat
+
+@{
+    ViewData["Title"] = "Chỉnh sửa chi tiết xuất kho";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-edit me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit" class="needs-validation" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="PhieuXuatId" class="form-label"></label>
+                        <select asp-for="PhieuXuatId" class="form-select" asp-items="ViewBag.PhieuXuatId">
+                            <option value="">-- Chọn phiếu xuất --</option>
+                        </select>
+                        <span asp-validation-for="PhieuXuatId" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="VatTuId" class="form-label"></label>
+                        <select asp-for="VatTuId" class="form-select" asp-items="ViewBag.VatTuId">
+                            <option value="">-- Chọn vật tư --</option>
+                        </select>
+                        <span asp-validation-for="VatTuId" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="SoLuong" class="form-label"></label>
+                    <div class="input-group">
+                        <input asp-for="SoLuong" class="form-control" type="number" min="1" required />
+                        <span class="input-group-text">đơn vị</span>
+                    </div>
+                    <div class="invalid-feedback">
+                        Vui lòng nhập số lượng hợp lệ (ít nhất 1)
+                    </div>
+                    <span asp-validation-for="SoLuong" class="text-danger"></span>
+                </div>
+
+                <div class="d-flex justify-content-between mt-4">
+                    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">
+                        <i class="fas fa-times me-1"></i>Hủy bỏ
+                    </a>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>Cập nhật
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+    <script>
+        // Client-side validation
+        (function () {
+            'use strict'
+
+            const forms = document.querySelectorAll('.needs-validation')
+
+            Array.from(forms).forEach(form => {
+                form.addEventListener('submit', event => {
+                    if (!form.checkValidity()) {
+                        event.preventDefault()
+                        event.stopPropagation()
+                    }
+
+                    form.classList.add('was-validated')
+                }, false)
+            })
+        })()
+    </script>
+}
+
+<style>
+    .form-select, .form-control {
+        border-radius: 0.375rem;
+    }
+
+    .input-group-text {
+        background-color: #f8f9fa;
+    }
+</style>

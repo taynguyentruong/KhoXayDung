@@ -1,0 +1,47 @@
+﻿@model KhoXayDung.Models.VatTu
+
+@{
+    ViewData["Title"] = "Xóa vật tư";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-exclamation-triangle me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h5 class="alert-heading">Bạn có chắc chắn muốn xóa vật tư này?</h5>
+                <p class="mb-0">Thao tác này không thể hoàn tác.</p>
+            </div>
+
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TenVatTu)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TenVatTu)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DonViTinh)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DonViTinh)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoLuongTon)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoLuongTon)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DanhMuc)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DanhMuc.TenDanhMuc)</dd>
+            </dl>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-1"></i>Xác nhận xóa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

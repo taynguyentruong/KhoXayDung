@@ -1,0 +1,94 @@
+﻿@model KhoXayDung.Models.ChiTietXuat
+
+@{
+    ViewData["Title"] = "Chi tiết phiếu xuất kho";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-info-circle me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="info-card mb-4">
+                        <div class="info-card-header">
+                            <i class="fas fa-box-open me-2"></i> Thông tin vật tư
+                        </div>
+                        <div class="info-card-body">
+                            <div class="mb-3">
+                                <label class="text-muted">Tên vật tư:</label>
+                                <div class="fw-bold">
+                                    <span class="badge bg-info text-dark">@Html.DisplayFor(model => model.VatTu.TenVatTu)</span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted">Số lượng xuất:</label>
+                                <div class="fw-bold">
+                                    @Html.DisplayFor(model => model.SoLuong) <small>đơn vị</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="info-card">
+                        <div class="info-card-header">
+                            <i class="fas fa-file-export me-2"></i> Thông tin phiếu xuất
+                        </div>
+                        <div class="info-card-body">
+                            <div class="mb-3">
+                                <label class="text-muted">Mã phiếu xuất:</label>
+                                <div class="fw-bold">PX-@Html.DisplayFor(model => model.PhieuXuat.Id)</div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="text-muted">Ngày xuất:</label>
+                                <div class="fw-bold">
+                                    @Html.DisplayFor(model => model.PhieuXuat.NgayXuat)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Quay lại danh sách
+                </a>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit me-1"></i>Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .info-card {
+        border: 1px solid #dee2e6;
+        border-radius: 0.5rem;
+        overflow: hidden;
+    }
+
+    .info-card-header {
+        background-color: #f8f9fa;
+        padding: 0.75rem 1.25rem;
+        border-bottom: 1px solid #dee2e6;
+        font-weight: 600;
+    }
+
+    .info-card-body {
+        padding: 1.25rem;
+    }
+
+    .badge {
+        font-size: 0.9em;
+        padding: 0.35em 0.65em;
+    }
+</style>

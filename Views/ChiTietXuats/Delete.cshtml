@@ -1,0 +1,65 @@
+﻿@model KhoXayDung.Models.ChiTietXuat
+
+@{
+    ViewData["Title"] = "Xóa chi tiết xuất kho";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-danger text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-exclamation-triangle me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-warning">
+                <h5 class="alert-heading">Bạn có chắc chắn muốn xóa chi tiết xuất kho này?</h5>
+                <p class="mb-0">Thao tác này sẽ không thể hoàn tác và có thể ảnh hưởng đến tồn kho.</p>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th width="30%">Số lượng xuất</th>
+                            <td>@Html.DisplayFor(model => model.SoLuong)</td>
+                        </tr>
+                        <tr>
+                            <th>Mã phiếu xuất</th>
+                            <td>PX-@Html.DisplayFor(model => model.PhieuXuat.Id)</td>
+                        </tr>
+                        <tr>
+                            <th>Tên vật tư</th>
+                            <td>
+                                <span class="badge bg-info text-dark">@Html.DisplayFor(model => model.VatTu.TenVatTu)</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <form asp-action="Delete" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex justify-content-between">
+                    <a asp-action="Index" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>Quay lại danh sách
+                    </a>
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-trash-alt me-1"></i>Xác nhận xóa
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        background-color: #f8f9fa;
+    }
+
+    .badge {
+        font-size: 0.9em;
+        padding: 0.35em 0.65em;
+    }
+</style>

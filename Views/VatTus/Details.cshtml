@@ -1,0 +1,41 @@
+﻿@model KhoXayDung.Models.VatTu
+
+@{
+    ViewData["Title"] = "Chi tiết vật tư";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-info-circle me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.TenVatTu)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.TenVatTu)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DonViTinh)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DonViTinh)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SoLuongTon)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.SoLuongTon)</dd>
+
+                <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DanhMuc)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.DanhMuc.TenDanhMuc)</dd>
+            </dl>
+
+            <div class="d-flex justify-content-between mt-4">
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left me-1"></i>Quay lại
+                </a>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                        <i class="fas fa-edit me-1"></i>Chỉnh sửa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+﻿@model KhoXayDung.Models.DanhMucVatTu
+
+@{
+    ViewData["Title"] = "Chi tiết Danh Mục Vật Tư";
+}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h1 class="h4 mb-0">Chi tiết Danh Mục Vật Tư</h1>
+        </div>
+
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3 col-md-2 fw-bold">
+                    @Html.DisplayNameFor(model => model.TenDanhMuc)
+                </dt>
+                <dd class="col-sm-9 col-md-10">
+                    @Html.DisplayFor(model => model.TenDanhMuc)
+                </dd>
+            </dl>
+        </div>
+
+        <div class="card-footer bg-light">
+            <div class="d-flex justify-content-between">
+                <a asp-action="Index" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> Quay lại danh sách
+                </a>
+                <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-primary">
+                    <i class="bi bi-pencil"></i> Chỉnh sửa
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

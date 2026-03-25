@@ -1,0 +1,106 @@
+﻿@using KhoXayDung.ViewModels
+@model PhieuNhapViewModel
+
+@{
+    ViewData["Title"] = "Nhập kho";
+    var vatTuList = ViewBag.VatTus as SelectList;
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-arrow-down me-2"></i>@ViewData["Title"]
+            </h3>
+        </div>
+        <div class="card-body">
+            <form asp-action="NhapKho" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="NgayNhap" class="form-label"></label>
+                    <input asp-for="NgayNhap" class="form-control" type="date" />
+                    <span asp-validation-for="NgayNhap" class="text-danger"></span>
+                </div>
+
+                <div class="table-responsive mb-3">
+                    <table class="table table-bordered" id="chiTietTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Vật tư</th>
+                                <th>Số lượng</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.ChiTietNhaps.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <select asp-for="@Model.ChiTietNhaps[i].VatTuId" asp-items="vatTuList" class="form-select">
+                                            <option value="">-- Chọn vật tư --</option>
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input asp-for="@Model.ChiTietNhaps[i].SoLuong" class="form-control" min="1" />
+                                    </td>
+                                    <td class="text-center">
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(this)">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between">
+                    <button type="button" class="btn btn-secondary" onclick="addRow()">
+                        <i class="fas fa-plus me-1"></i>Thêm dòng
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-1"></i>Lưu phiếu nhập
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function addRow() {
+            const index = document.querySelectorAll("#chiTietTable tbody tr").length;
+            const row = `<tr>
+                <td>
+                    <select name="ChiTietNhaps[${index}].VatTuId" class="form-select">
+                        <option value="">-- Chọn vật tư --</option>
+                        @foreach (var item in vatTuList)
+                        {
+                                <option value="@item.Value">@item.Text</option>
+                        }
+                    </select>
+                </td>
+                <td>
+                    <input name="ChiTietNhaps[${index}].SoLuong" class="form-control" min="1" />
+                </td>
+                <td class="text-center">
+                    <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(this)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </td>
+            </tr>`;
+            document.querySelector("#chiTietTable tbody").insertAdjacentHTML('beforeend', row);
+        }
+
+        function removeRow(btn) {
+            const rowCount = document.querySelectorAll("#chiTietTable tbody tr").length;
+            if (rowCount > 1) {
+                btn.closest("tr").remove();
+            } else {
+                alert("Phải có ít nhất một dòng vật tư");
+            }
+        }
+    </script>
+}

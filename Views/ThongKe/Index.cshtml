@@ -1,0 +1,105 @@
+﻿@using KhoXayDung.ViewModels
+@model List<ThongKeViewModel>
+
+@{
+    ViewData["Title"] = "Thống kê tồn kho";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">
+            <i class="fas fa-chart-bar text-primary me-2"></i>Thống kê tồn kho
+        </h2>
+        <div>
+            <button class="btn btn-outline-primary" onclick="window.print()">
+                <i class="fas fa-print me-1"></i>In báo cáo
+            </button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="text-start">Vật tư</th>
+                            <th class="text-end">Số lượng nhập</th>
+                            <th class="text-end">Số lượng xuất</th>
+                            <th class="text-end">Tồn kho</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="text-start">@item.TenVatTu</td>
+                                <td class="text-end">@item.SoLuongNhap.ToString("N0")</td>
+                                <td class="text-end">@item.SoLuongXuat.ToString("N0")</td>
+                                <td class="text-end fw-bold @(item.TonKho < 10 ? "text-danger" : "text-success")">
+                                    @item.TonKho.ToString("N0")
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                    <tfoot class="table-light">
+                        <tr>
+                            <th class="text-start">Tổng cộng</th>
+                            <th class="text-end">@Model.Sum(x => x.SoLuongNhap).ToString("N0")</th>
+                            <th class="text-end">@Model.Sum(x => x.SoLuongXuat).ToString("N0")</th>
+                            <th class="text-end">@Model.Sum(x => x.TonKho).ToString("N0")</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h5 class="card-title mb-0">
+                <i class="fas fa-chart-pie me-2"></i>Biểu đồ tồn kho
+            </h5>
+        </div>
+        <div class="card-body">
+            <canvas id="inventoryChart" height="300"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Biểu đồ tồn kho
+        const inventoryCtx = document.getElementById('inventoryChart').getContext('2d');
+        const inventoryChart = new Chart(inventoryCtx, {
+            type: 'pie',
+            data: {
+                labels: [@Html.Raw(string.Join(", ", Model.Select(x => $"'{x.TenVatTu}'")))],
+                datasets: [{
+                    data: [@string.Join(", ", Model.Select(x => x.TonKho))],
+                    backgroundColor: [
+                        '#4e73df', '#1cc88a', '#36b9cc', '#f6c23e',
+                        '#e74a3b', '#858796', '#5a5c69', '#3a3b45'
+                    ],
+                    hoverBorderColor: "rgba(234, 236, 244, 1)",
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return `${context.label}: ${context.raw.toLocaleString()}`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

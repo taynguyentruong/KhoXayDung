@@ -1,0 +1,53 @@
+﻿@model KhoXayDung.Models.VatTu
+
+@{
+    ViewData["Title"] = "Thêm vật tư mới";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="All" class="text-danger"></div>
+
+            <<div class="form-group">
+                <label asp-for="TenVatTu" class="control-label"></label>
+                <input asp-for="TenVatTu" class="form-control" />
+                <span asp-validation-for="TenVatTu" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DonViTinh" class="control-label"></label>
+                <input asp-for="DonViTinh" class="form-control" />
+                <span asp-validation-for="DonViTinh" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="SoLuongTon" class="control-label"></label>
+                <input asp-for="SoLuongTon" class="form-control" />
+                <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DanhMucId" class="control-label"></label>
+                <select asp-for="DanhMucId" class="form-control"
+                        asp-items="ViewBag.DanhMucId">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="DanhMucId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Thêm mới" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Quay lại danh sách</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

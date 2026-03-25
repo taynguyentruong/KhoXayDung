@@ -1,0 +1,88 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ - Quản lý kho xây dựng";
+}
+
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 text-center">
+            <!-- Header với icon -->
+            <div class="mb-4">
+                <i class="fas fa-warehouse display-1 text-primary mb-3"></i>
+                <h1 class="display-4 fw-bold">QUẢN LÝ KHO XÂY DỰNG</h1>
+                <p class="lead text-muted">Hệ thống quản lý vật tư xây dựng chuyên nghiệp</p>
+            </div>
+
+            <!-- Grid các chức năng -->
+            <div class="row g-4 mt-4">
+                <!-- Quản lý Vật Tư -->
+                <div class="col-md-6 col-lg-4">
+                    <a class="card h-100 text-decoration-none hover-shadow" asp-controller="VatTus" asp-action="Index">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-boxes fa-3x text-primary mb-3"></i>
+                            <h3 class="h5 card-title">Quản lý Vật Tư</h3>
+                            <p class="text-muted small">Xem, thêm, sửa vật tư</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Danh Mục Vật Tư -->
+                <div class="col-md-6 col-lg-4">
+                    <a class="card h-100 text-decoration-none hover-shadow" asp-controller="DanhMucVatTus" asp-action="Index">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-list fa-3x text-primary mb-3"></i>
+                            <h3 class="h5 card-title">Danh Mục Vật Tư</h3>
+                            <p class="text-muted small">Phân loại vật tư</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Nhập Kho -->
+                <div class="col-md-6 col-lg-4">
+                    <a class="card h-100 text-decoration-none hover-shadow" asp-controller="PhieuNhaps" asp-action="NhapKho">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-arrow-down fa-3x text-success mb-3"></i>
+                            <h3 class="h5 card-title">Nhập Kho</h3>
+                            <p class="text-muted small">Thêm vật tư vào kho</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Xuất Kho -->
+                <div class="col-md-6 col-lg-4">
+                    <a class="card h-100 text-decoration-none hover-shadow" asp-controller="PhieuXuats" asp-action="XuatKho">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-arrow-up fa-3x text-warning mb-3"></i>
+                            <h3 class="h5 card-title">Xuất Kho</h3>
+                            <p class="text-muted small">Xuất vật tư từ kho</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Thống Kê -->
+                <div class="col-md-6 col-lg-4">
+                    <a class="card h-100 text-decoration-none hover-shadow" asp-controller="ThongKe" asp-action="Index">
+                        <div class="card-body text-center py-4">
+                            <i class="fas fa-chart-bar fa-3x text-info mb-3"></i>
+                            <h3 class="h5 card-title">Thống Kê</h3>
+                            <p class="text-muted small">Báo cáo tồn kho</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Hiệu ứng khi hover */
+    .hover-shadow:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+    }
+
+    /* Đảm bảo thẻ a không có underline */
+    a.card {
+        color: inherit;
+    }
+</style>

@@ -1,0 +1,30 @@
+﻿@{
+    ViewData["Title"] = "Trang nhân viên";
+    Layout = "_EmployeeLayout";
+}
+
+<div class="container">
+    <h1 class="my-4">@ViewData["Title"]</h1>
+    <div class="alert alert-info">
+        <i class="fas fa-user-tie"></i> Chào mừng nhân viên đến với hệ thống
+    </div>
+
+    <!-- Thêm nội dung trang nhân viên tại đây -->
+    <div class="card">
+        <div class="card-body">
+            <h5 class="card-title"><i class="fas fa-tasks"></i> Chức năng</h5>
+            <ul class="list-group">
+                <li class="list-group-item">
+                    <a asp-controller="PhieuXuats" asp-action="Index">
+                        <i class="fas fa-file-export"></i> Quản lý phiếu xuất
+                    </a>
+                </li>
+                <li class="list-group-item">
+                    <a asp-controller="VatTus" asp-action="Index">
+                        <i class="fas fa-boxes"></i> Xem vật tư
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

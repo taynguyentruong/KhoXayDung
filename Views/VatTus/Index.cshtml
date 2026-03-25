@@ -1,0 +1,56 @@
+﻿@model IEnumerable<KhoXayDung.Models.VatTu>
+
+@{
+    ViewData["Title"] = "Danh sách vật tư";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1><i class="fas fa-boxes me-2"></i>Danh sách vật tư</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Thêm mới
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover table-striped">
+                    <thead class="table-light">
+                        <tr>
+                            <th>@Html.DisplayNameFor(model => model.TenVatTu)</th>
+                            <th>@Html.DisplayNameFor(model => model.DonViTinh)</th>
+                            <th>@Html.DisplayNameFor(model => model.SoLuongTon)</th>
+                            <th>@Html.DisplayNameFor(model => model.DanhMuc)</th>
+                            <th class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.TenVatTu)</td>
+                                <td>@Html.DisplayFor(modelItem => item.DonViTinh)</td>
+                                <td>@Html.DisplayFor(modelItem => item.SoLuongTon)</td>
+                                <td>@Html.DisplayFor(modelItem => item.DanhMuc.TenDanhMuc)</td>
+                                <td class="text-end">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">
+                                            <i class="fas fa-info-circle"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
